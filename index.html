@@ -1,0 +1,231 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Catch The Insect is a fun arcade game. Choose your insect, catch as many as possible, and beat your high score!">
+
+    <title>Catch The Insect | Arcade Game</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&family=Press+Start+2P&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="background-shape shape-one"></div>
+    <div class="background-shape shape-two"></div>
+
+    <!-- Welcome Screen -->
+    <section class="screen welcome-screen">
+
+        <div class="brand">
+            <span class="brand-icon">🐞</span>
+            <span>BUG HUNT</span>
+        </div>
+
+        <div class="welcome-content">
+
+            <span class="eyebrow">THE ULTIMATE ARCADE CHALLENGE</span>
+
+            <h1>
+                Catch The
+                <span>Insect!</span>
+            </h1>
+
+            <p class="welcome-description">
+                They're fast, they're sneaky, and they're everywhere.
+                Choose your favorite insect and see how many you can catch!
+            </p>
+
+            <div class="welcome-illustration">
+                <span class="floating-bug bug-one">🦋</span>
+                <span class="floating-bug bug-two">🐝</span>
+                <span class="floating-bug bug-three">🐞</span>
+                <span class="main-bug">🪰</span>
+            </div>
+
+            <button class="btn primary-btn" id="start-btn">
+                PLAY GAME <span>→</span>
+            </button>
+
+            <p class="small-note">
+                READY, SET, CATCH!
+            </p>
+
+        </div>
+
+        <div class="footer-text">
+            MADE FOR BUG CATCHERS
+        </div>
+
+    </section>
+
+    <!-- Insect Selection Screen -->
+    <section class="screen selection-screen">
+
+        <div class="selection-content">
+
+            <span class="eyebrow">CHOOSE YOUR TARGET</span>
+
+            <h2>
+                Pick Your
+                <span>Insect</span>
+            </h2>
+
+            <p class="section-description">
+                Which insect are you hunting today?
+            </p>
+
+            <ul class="insects-list">
+
+                <li>
+                    <button class="choose-insect-btn" data-insect="fly">
+                        <div class="insect-image">
+                            <img
+                                src="https://pngimg.com/uploads/fly/fly_PNG3946.png"
+                                alt="Fly"
+                            >
+                        </div>
+                        <span>Fly</span>
+                    </button>
+                </li>
+
+                <li>
+                    <button class="choose-insect-btn" data-insect="mosquito">
+                        <div class="insect-image">
+                            <img
+                                src="https://pngimg.com/uploads/mosquito/mosquito_PNG18175.png"
+                                alt="Mosquito"
+                            >
+                        </div>
+                        <span>Mosquito</span>
+                    </button>
+                </li>
+
+                <li>
+                    <button class="choose-insect-btn" data-insect="spider">
+                        <div class="insect-image">
+                            <img
+                                src="https://pngimg.com/uploads/spider/spider_PNG12.png"
+                                alt="Spider"
+                            >
+                        </div>
+                        <span>Spider</span>
+                    </button>
+                </li>
+
+                <li>
+                    <button class="choose-insect-btn" data-insect="roach">
+                        <div class="insect-image">
+                            <img
+                                src="https://pngimg.com/uploads/roach/roach_PNG12163.png"
+                                alt="Cockroach"
+                            >
+                        </div>
+                        <span>Roach</span>
+                    </button>
+                </li>
+
+            </ul>
+
+            <p class="selection-hint">
+                SELECT AN INSECT TO BEGIN
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- Game Screen -->
+    <section class="screen game-container" id="game-container">
+
+        <header class="game-header">
+
+            <div class="game-brand">
+                <span>🐞</span>
+                BUG HUNT
+            </div>
+
+            <div class="game-stats">
+
+                <div class="stat-card">
+                    <span class="stat-label">TIME</span>
+                    <span id="time" class="stat-value">00:00</span>
+                </div>
+
+                <div class="stat-card">
+                    <span class="stat-label">SCORE</span>
+                    <span id="score" class="stat-value">0</span>
+                </div>
+
+            </div>
+
+        </header>
+
+        <div class="game-instructions">
+            <span>🎯</span>
+            CLICK THE INSECTS TO CATCH THEM!
+        </div>
+
+        <div class="game-play-area" id="game-play-area">
+
+            <div id="message" class="message">
+                <div class="message-icon">😈</div>
+                <h2>Still playing?</h2>
+                <p>
+                    This is getting harder!
+                    Keep catching those insects!
+                </p>
+            </div>
+
+        </div>
+
+        <div class="game-bottom">
+            <p>KEEP YOUR EYES OPEN. THEY'RE QUICK!</p>
+        </div>
+
+    </section>
+
+    <!-- Game Over Screen -->
+    <section class="screen game-over-screen" id="game-over-screen">
+
+        <div class="game-over-content">
+
+            <div class="game-over-icon">🏆</div>
+
+            <span class="eyebrow">GAME COMPLETED</span>
+
+            <h2>Great <span>Hunting!</span></h2>
+
+            <p class="game-over-description">
+                The hunt is over. Here's how you performed!
+            </p>
+
+            <div class="final-score-card">
+                <span>YOUR FINAL SCORE</span>
+                <strong id="final-score">0</strong>
+                <small>INSECTS CAUGHT</small>
+            </div>
+
+            <button class="btn primary-btn" id="play-again-btn">
+                PLAY AGAIN <span>↻</span>
+            </button>
+
+            <button class="btn secondary-btn" id="home-btn">
+                BACK TO HOME
+            </button>
+
+        </div>
+
+    </section>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
